@@ -1,0 +1,14 @@
+# Secrets — never upload
+.env
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# WhatsApp session data (bot.py)
+*.session
+neonize-session/

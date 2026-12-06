@@ -1,0 +1,13 @@
+# Backend (FastAPI + SQLite)
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+
+# Agent
+google-genai
+requests
+python-dotenv
+
+# Live WhatsApp (bot.py — API verified against installed neonize 0.12.4)
+neonize==0.12.4
