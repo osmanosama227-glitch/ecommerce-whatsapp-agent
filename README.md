@@ -9,6 +9,12 @@ manages carts, finishes orders and tracks shipments — using only real
 backend calls. **Zero Hallucination:** it never invents a price or a stock
 number.
 
+## Repository
+
+**https://github.com/osmanosama227-glitch/ecommerce-whatsapp-agent** — public,
+pushed Dec 6, 2026, commit `13c00c4` (all 17 files, no `.env` or database
+files on the remote).
+
 ## Project layout
 
 ```
@@ -141,5 +147,6 @@ lost when stdout was redirected — it is now flushed explicitly.
 
 ## Still to do
 
+- [x] GitHub repo — https://github.com/osmanosama227-glitch/ecommerce-whatsapp-agent (pushed Dec 6, 2026, commit `13c00c4`)
 - [ ] Pair a real phone (QR or `--pair-phone`) and test one live WhatsApp chat end to end
-- [ ] Demo video (3–5 min) + GitHub repo with the strict `.gitignore`
+- [ ] Demo video (3–5 min)

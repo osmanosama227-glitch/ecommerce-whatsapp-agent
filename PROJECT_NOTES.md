@@ -5,6 +5,15 @@ Source PDF: `workspace/user/files/CodeMZ_Internships__1.pdf` (5 pages, Nov 16, 2
 Starter backend: downloaded from the PDF's Google Drive link — unpacked in `backend/`
 (the original zip was removed from the repo for cleanliness; the Drive link above is the source).
 
+GitHub repo: **https://github.com/osmanosama227-glitch/ecommerce-whatsapp-agent**
+(public, created by Osman Dec 6, 2026; pushed from his laptop via a one-time
+Windows Scheduled Task, commit `13c00c4` — all 17 files verified on the remote,
+no `.env` or `.db` files). Note: the push job ran twice (manual start + its
+1-minute trigger) — the first push succeeded, the second was rejected
+("fetch first") because the files were already there; the laptop folder was
+reset to the remote commit and the task removed. Lesson: start the task
+manually OR let its trigger fire, never both.
+
 ## ✅ BUILT Dec 6, 2026 — tools.py + agent.py + simulate_chat.py
 - `tools.py` — all 10 tools, Type Hints + Docstrings, registry `TOOL_FUNCTIONS`.
 - `agent.py` — Gemini 2.5-flash, `http_options={"api_version": "v1beta"}` (mandatory),
@@ -21,7 +30,7 @@ Starter backend: downloaded from the PDF's Google Drive link — unpacked in `ba
 - Fresh-folder check PASSED: clean copy (no .env, no .db) → seed → demo → 30 checks.
 - Backend fix applied: `shipping_address` added to Order model/schemas/checkout.
 - STILL TO DO: pair a real phone and test one live WhatsApp chat end to end,
-  demo video (3–5 min), GitHub repo.
+  demo video (3–5 min). GitHub repo is DONE — see the repo link above.
 - BOT BUILT Dec 6, 2026 (bot.py, Neonize 0.12.4, API verified against the
   installed package): QR login (+ --pair-phone code alternative), 1:1 chats
   only, groups/own messages/status ignored, media-without-text gets a bilingual
@@ -106,7 +115,7 @@ ecommerce-whatsapp-agent/
 | 6. Docs & terminal simulator | 10 | organised README, working simulate_chat.py |
 
 ## Submission checklist
-1. Clean GitHub repo + strict `.gitignore` (never upload `.env` or the database).
+1. Clean GitHub repo + strict `.gitignore` (never upload `.env` or the database). — DONE, Dec 6, 2026: https://github.com/osmanosama227-glitch/ecommerce-whatsapp-agent
 2. Recorded demo video, 3–5 min: backend running, QR scan, one multi-tool message, database updating.
 3. Full README: install/setup steps, commands to run server, simulator and WhatsApp bot.
 
@@ -130,4 +139,4 @@ All endpoints work: categories, products search, cart, checkout (`/orders/checko
 1. Add a real Gemini API key (Osman to provide via secure card) and run the live
    end-to-end agent test: `python simulate_chat.py` with the PDF message in Arabic.
 2. Write `bot.py` (Neonize) + QR login with a test WhatsApp number.
-3. README + demo video (3–5 min) + GitHub repo with strict .gitignore.
+3. Demo video (3–5 min). GitHub repo is done — see the repo link at the top.
