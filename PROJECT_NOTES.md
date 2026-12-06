@@ -35,9 +35,17 @@ manually OR let its trigger fire, never both.
   installed package): QR login (+ --pair-phone code alternative), 1:1 chats
   only, groups/own messages/status ignored, media-without-text gets a bilingual
   note, missing key / agent crash → friendly reply, typing indicator.
-  test_bot.py 23/23 checks passed. Dry run reached the QR step: connected in
+  test_bot.py 24/24 checks passed. Dry run reached the QR step: connected in
   ~8s, QR printed + saved to whatsapp-qr.txt, waits for scan. One bug found by
   the dry run and fixed: QR art was lost when stdout was redirected (now flushed).
+  Second real bug found by the first live pairing attempt (Dec 6, 2026) and
+  fixed: neonize's connect() BLOCKS until the session ends, so pair_with_code()
+  written after it never ran and --pair-phone silently did nothing. Fix:
+  connect() on its own thread, PairPhone from the main thread once
+  is_connected. Pairing then succeeded by code with the test number; the QR
+  rotates about every 20s, so pairing by code is the reliable route. The
+  session file is named whatsapp-session (no .db) — .gitignore now covers it
+  plus whatsapp-qr.txt, and --reset-session deletes both spellings.
   Warning recorded: Neonize is unofficial, prefer a test/secondary number.
 - LIVE TEST PASSED Dec 6, 2026 (test_live_agent.py, real key, 3 turns): Arabic PDF
   scenario → 5 tool calls in one turn, order #2, 139.98 EGP; track order in Arabic OK;

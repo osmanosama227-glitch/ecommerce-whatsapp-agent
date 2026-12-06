@@ -139,14 +139,23 @@ shared one cart between all customers.
 1:1 chats only — own messages, groups and status broadcasts are ignored;
 media without text gets a short bilingual note; a missing Gemini key or an
 agent crash gets a friendly reply instead of killing the bot. `test_bot.py`:
-**23 checks passed** (JID→phone incl. LID mapping, text extraction,
-reply/ignore rules, agent wiring, QR saving). Dry run: connects to WhatsApp
-in ~8s, prints the QR code (also saved as `whatsapp-qr.txt`) and waits for
-the scan. One more real bug found by the dry run and fixed: the QR art was
-lost when stdout was redirected — it is now flushed explicitly.
+**24 checks passed** (JID→phone incl. LID mapping, text extraction,
+reply/ignore rules, agent wiring, QR saving, pair-code with a blocking
+connect). Dry run: connects to WhatsApp in ~8s, prints the QR code (also saved
+as `whatsapp-qr.txt`) and waits for the scan. One more real bug found by the
+dry run and fixed: the QR art was lost when stdout was redirected — it is now
+flushed explicitly. A second real bug was found by the first live pairing
+attempt (Dec 6, 2026) and fixed: neonize's `connect()` blocks until the
+session ends, so the old code after it (`pair_with_code`) never ran and
+`--pair-phone` silently did nothing. `connect()` now runs on its own thread
+and `PairPhone` is called once the socket is up. Pairing succeeded the same
+day by code with the test number; the QR code itself rotates about every
+20 seconds, so pairing by code is the reliable route. The session is saved
+as `whatsapp-session` (no `.db` extension) and is gitignored.
 
 ## Still to do
 
 - [x] GitHub repo — https://github.com/osmanosama227-glitch/ecommerce-whatsapp-agent (pushed Dec 6, 2026, commit `13c00c4`)
-- [ ] Pair a real phone (QR or `--pair-phone`) and test one live WhatsApp chat end to end
+- [x] Pair a real phone — done Dec 6, 2026 by pair-code (test number, `--pair-phone`)
+- [ ] Test one live WhatsApp chat end to end (send the Arabic PDF scenario to the paired number)
 - [ ] Demo video (3–5 min)

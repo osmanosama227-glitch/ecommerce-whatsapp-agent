@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import sys
 import threading
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -211,6 +212,51 @@ def main() -> int:
             check("QR file saved", open("whatsapp-qr.txt").read() == "1@TEST-QR-CONTENT")
         finally:
             os.chdir(old)
+
+    # --pair-phone with a BLOCKING connect() (the real neonize behaviour):
+    # run() must still request the pair code instead of waiting forever.
+    class BlockingClient(FakeClient):
+        """connect() never returns (like real neonize); is_connected True."""
+
+        def __init__(self):
+            super().__init__()
+            self.pair_calls: list[str] = []
+
+        @property
+        def is_connected(self):
+            return True
+
+        def connect(self):
+            threading.Event().wait(30)  # block like the real client
+
+        def PairPhone(self, phone, show_push_notification):
+            self.pair_calls.append(phone)
+            return "12345678"
+
+        def disconnect(self):
+            pass
+
+    blocking = BlockingClient()
+    bot5 = make_bot(blocking, FakeAgent())
+    old_key = os.environ.get("GEMINI_API_KEY")
+    os.environ["GEMINI_API_KEY"] = "test-key"
+    try:
+        run_thread = threading.Thread(
+            target=lambda: bot5.run(pair_phone="201099699532"), daemon=True
+        )
+        run_thread.start()
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and not blocking.pair_calls:
+            time.sleep(0.2)
+        check("pair-phone requested despite blocking connect()",
+              blocking.pair_calls == ["201099699532"])
+        bot5.stop_event.set()
+        run_thread.join(timeout=5)
+    finally:
+        if old_key is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = old_key
 
     print(f"\nALL {passed} CHECKS PASSED")
     return 0

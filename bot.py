@@ -300,10 +300,18 @@ class StoreBot:
             log("WARNING: GEMINI_API_KEY is not set (see .env.example). "
                 "The bot will connect, but it cannot answer customers yet.")
         log("Connecting to WhatsApp...")
-        try:
-            self.client.connect()
-        except Exception as exc:
-            log(f"Could not connect: {exc!r}")
+        # NOTE (Dec 6, 2026 — real bug, found live): neonize's connect()
+        # BLOCKS until the session ends, so anything written after it never
+        # runs. The old code called pair_with_code() after connect(), which
+        # meant --pair-phone silently did nothing. connect() therefore runs
+        # on its own thread, and PairPhone is called from this thread once
+        # the socket is up (QR stage).
+        connect_thread = threading.Thread(
+            target=self._connect_guarded, daemon=True
+        )
+        connect_thread.start()
+        if not self._wait_connected(connect_thread, timeout=30):
+            log("Could not connect: client did not come up in 30s.")
             return 1
         if pair_phone:
             try:
@@ -324,22 +332,50 @@ class StoreBot:
                 pass
         return 0
 
+    def _connect_guarded(self) -> None:
+        """Run the blocking connect() on its own thread; log failures."""
+        try:
+            self.client.connect()
+        except Exception as exc:
+            log(f"Could not connect: {exc!r}")
+
+    def _wait_connected(self, thread, timeout: float = 30) -> bool:
+        """Wait until the WhatsApp socket is up (QR stage)."""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                if self.client.is_connected:
+                    return True
+            except Exception:
+                pass
+            if not thread.is_alive():
+                return False
+            time.sleep(0.5)
+        return False
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="WhatsApp store bot (Neonize + Gemini agent).")
-    parser.add_argument("--session", default=SESSION_NAME, help="Session name (its .db file).")
+    parser.add_argument("--session", default=SESSION_NAME, help="Session name (the session file, no extension).")
     parser.add_argument("--pair-phone", default=None, help="Pair with an 8-digit code for this phone number instead of QR.")
     parser.add_argument("--new-device", action="store_true", help="Fresh QR even if a session is saved.")
     parser.add_argument("--reset-session", action="store_true", help="Delete the saved session file and exit.")
     args = parser.parse_args()
 
     if args.reset_session:
-        db = Path(f"{args.session}.db")
-        if db.exists():
-            db.unlink()
-            log(f"Deleted {db}. Next run will ask for a fresh QR/code.")
+        # NOTE (Dec 6, 2026): neonize saves the session as a file named
+        # exactly <session> (no .db extension) — the old code deleted
+        # "<session>.db", which never exists. Delete both spellings.
+        deleted = False
+        for candidate in (Path(args.session), Path(f"{args.session}.db")):
+            if candidate.exists():
+                candidate.unlink()
+                log(f"Deleted {candidate}.")
+                deleted = True
+        if deleted:
+            log("Next run will ask for a fresh QR/code.")
         else:
-            log(f"No session file {db} to delete.")
+            log(f"No session file {args.session} to delete.")
         return 0
 
     bot = StoreBot(session_name=args.session, new_device=args.new_device)

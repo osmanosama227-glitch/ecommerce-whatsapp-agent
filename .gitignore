@@ -9,6 +9,10 @@ __pycache__/
 .venv/
 venv/
 
-# WhatsApp session data (bot.py)
+# WhatsApp session data (bot.py) — the session file has NO extension,
+# and the QR file holds pairing material: neither may ever be committed.
+whatsapp-session
+whatsapp-session.db
+whatsapp-qr.txt
 *.session
 neonize-session/
