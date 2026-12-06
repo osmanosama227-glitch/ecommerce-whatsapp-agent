@@ -45,7 +45,11 @@ manually OR let its trigger fire, never both.
   is_connected. Pairing then succeeded by code with the test number; the QR
   rotates about every 20s, so pairing by code is the reliable route. The
   session file is named whatsapp-session (no .db) — .gitignore now covers it
-  plus whatsapp-qr.txt, and --reset-session deletes both spellings.
+  plus whatsapp-qr.txt, and --reset-session deletes both spellings. Third
+  small fix after the first live chat (Dec 6, 2026): the agent wrote prices
+  as `*Name: *89.99 EGP`, leaving the price unbolded — the system prompt now
+  shows the exact line format and a one-turn check confirms every price
+  comes out as `*89.99 EGP*`.
   Warning recorded: Neonize is unofficial, prefer a test/secondary number.
 - LIVE TEST PASSED Dec 6, 2026 (test_live_agent.py, real key, 3 turns): Arabic PDF
   scenario → 5 tool calls in one turn, order #2, 139.98 EGP; track order in Arabic OK;

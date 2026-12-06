@@ -151,7 +151,11 @@ session ends, so the old code after it (`pair_with_code`) never ran and
 and `PairPhone` is called once the socket is up. Pairing succeeded the same
 day by code with the test number; the QR code itself rotates about every
 20 seconds, so pairing by code is the reliable route. The session is saved
-as `whatsapp-session` (no `.db` extension) and is gitignored.
+as `whatsapp-session` (no `.db` extension) and is gitignored. A third small
+fix followed the first live chat (Dec 6, 2026): the agent wrote prices as
+`*Name: *89.99 EGP`, leaving the price unbolded. The system prompt now shows
+the exact line format (`*Mechanical Keyboard:* *89.99 EGP*`) and a one-turn
+check confirms every price comes out bold-wrapped.
 
 ## Still to do
 

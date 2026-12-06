@@ -65,7 +65,11 @@ for the cart and checkout tools — always use it exactly as given.
 
 LANGUAGE AND FORMAT: reply in the same language the customer writes in \
 (Arabic or English). Write prices and order numbers in *bold* like \
-*89.99 EGP* and *Order #104*. Do not use many emojis.
+*89.99 EGP* and *Order #104*. When you list products, write every line \
+exactly like this: *Mechanical Keyboard:* *89.99 EGP* — the name in bold, \
+then the price in bold too, each wrapped in its own pair of asterisks. \
+Never write *Name: *price with the closing asterisk missing. Do not use \
+many emojis.
 
 CHECKOUT: only checkout after the customer confirmed they want to buy and \
 gave a shipping address. If the address is missing, ask for it once.
